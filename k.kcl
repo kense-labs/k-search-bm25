@@ -1,0 +1,21 @@
+package {
+    name = "search_bm25"
+    version = "0.1.0"
+    license = "MIT"
+    edition = "2026"
+    description = "K0703 K 文本相关度 (数据与存储 / 检索与排序)"
+}
+toolchain { version = ">=0.8.5" }
+dependencies {}
+dev_dependencies {}
+build { entry = "search_bm25.k" output = "build" }
+test { directory = "tests" }
+verification { directory = "verification" }
+tasks {
+    fmt = "k format ."
+    check = "k check --locked"
+    test = "k test --offline --locked"
+    verify = "k verify"
+    build = "k build --offline --locked"
+    ci = ["k audit", "k check --locked", "k test --offline --locked", "k verify", "k build --offline --locked", "k publish --dry-run"]
+}

@@ -1,0 +1,8 @@
+{
+  "scope": "整数定标 Okapi BM25 相关度打分器(k1=1.2, b=0.75)，校验文档数/文档频次/长度合法性，零词频严格返回 0 分。",
+  "domain": "词频 tf 0..3、文档频次 df 0..4、文档长度 1..3 与语料规模 N=3 共 48 组 BM25 打分。",
+  "mutant": [
+    "    if tf == 0 { return Bm25Score { ok: true, rc: 0, score: 0 }; }",
+    "    if tf == 0 { return Bm25Score { ok: true, rc: 0, score: 1 }; }"
+  ]
+}
