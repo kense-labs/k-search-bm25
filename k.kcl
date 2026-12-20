@@ -1,6 +1,6 @@
 package {
     name = "search_bm25"
-    version = "0.1.1"
+    version = "0.1.2"
     license = "MIT"
     edition = "2026"
     description = "K0703 K 文本相关度 (数据与存储 / 检索与排序)"
