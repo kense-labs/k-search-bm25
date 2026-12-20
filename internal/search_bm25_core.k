@@ -1,4 +1,4 @@
-namespace core;
+namespace search_bm25_core;
 
 import std;
 

@@ -1,7 +1,7 @@
 namespace search_bm25;
 
 import std;
-import .internal.core;
+import .internal.search_bm25_core;
 
 struct Bm25Score {
     ok:    bool = false,
@@ -19,7 +19,7 @@ fn score_document(tf: i64, doc_len: i64, avg_dl: i64, df: i64, total_docs: i64) 
         return Bm25Score { ok: false, rc: 1, score: 0 };
     }
     if tf == 0 { return Bm25Score { ok: true, rc: 0, score: 0 }; }
-    let idf = core::idf_x100(total_docs, df);
-    let sc = core::bm25_scaled(tf, doc_len, avg_dl, idf);
+    let idf = search_bm25_core::idf_x100(total_docs, df);
+    let sc = search_bm25_core::bm25_scaled(tf, doc_len, avg_dl, idf);
     return Bm25Score { ok: true, rc: 0, score: sc };
 }
