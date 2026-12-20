@@ -1,6 +1,6 @@
 # k-search-bm25
 
-K0703 · 文本相关度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K0703 · 文本相关度 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 整数定标 Okapi BM25 相关度打分器(k1=1.2, b=0.75)，校验文档数/文档频次/长度合法性，零词频严格返回 0 分。
 
@@ -11,7 +11,7 @@ K0703 · 文本相关度 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生�
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import search_bm25;`：
 
 ```sh
-k add kense-labs/k-search-bm25 --version "^0.1.0"
+k add kense-labs/k-search-bm25 --version "^0.1.1"
 k lock
 k audit
 ```
