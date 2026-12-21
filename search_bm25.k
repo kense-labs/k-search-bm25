@@ -9,12 +9,12 @@ struct Bm25Score {
     score: i64  = 0,
 }
 
-fn bm25_diagnostic(rc: i64) -> const u8[:] {
+inline fn bm25_diagnostic(rc: i64) -> const u8[:] {
     if rc == 0 { return "ok"; }
     return "invalid BM25 corpus or document statistics";
 }
 
-fn score_document(tf: i64, doc_len: i64, avg_dl: i64, df: i64, total_docs: i64) -> Bm25Score {
+inline fn score_document(tf: i64, doc_len: i64, avg_dl: i64, df: i64, total_docs: i64) -> Bm25Score {
     if tf < 0 || doc_len <= 0 || avg_dl <= 0 || total_docs <= 0 || df < 0 || df > total_docs {
         return Bm25Score { ok: false, rc: 1, score: 0 };
     }
